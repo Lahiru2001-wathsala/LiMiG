@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - LiGMA Solution PVT (LTD)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .services-header {
+            min-height: 50vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url(images/123.jpg);
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .services-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #4a90e2;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #4a90e2;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            z-index: 1;
+        }
+
+        .service-card:nth-child(1) {
+            border-top: 4px solid #4a90e2;
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+        }
+
+        .service-card:nth-child(2) {
+            border-top: 4px solid #50c878;
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+        }
+
+        .service-card:nth-child(3) {
+            border-top: 4px solid #ff9800;
+            background: linear-gradient(135deg, #ffffff 0%, #fff3e0 100%);
+        }
+
+        .service-card:nth-child(4) {
+            border-top: 4px solid #9b59b6;
+            background: linear-gradient(135deg, #ffffff 0%, #f3e5f5 100%);
+        }
+
+        .service-card:nth-child(5) {
+            border-top: 4px solid #e74c3c;
+            background: linear-gradient(135deg, #ffffff 0%, #ffebee 100%);
+        }
+
+        .service-card:nth-child(6) {
+            border-top: 4px solid #3498db;
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+        }
+
+        .service-icon {
+            padding: 30px;
+            text-align: center;
+            background: rgba(255,255,255,0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-icon i {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #4a90e2, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon i {
+            transform: scale(1.1);
+        }
+
+        .service-card:nth-child(1) .service-icon i {
+            background: linear-gradient(45deg, #4a90e2, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card:nth-child(2) .service-icon i {
+            background: linear-gradient(45deg, #50c878, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card:nth-child(3) .service-icon i {
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card:nth-child(4) .service-icon i {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card:nth-child(5) .service-icon i {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card:nth-child(6) .service-icon i {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-content {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-content h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .service-content h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+
+        .service-card:hover .service-content h3::after {
+            width: 100%;
+        }
+
+        .service-card:nth-child(1) .service-content h3::after {
+            background: #4a90e2;
+        }
+
+        .service-card:nth-child(2) .service-content h3::after {
+            background: #50c878;
+        }
+
+        .service-card:nth-child(3) .service-content h3::after {
+            background: #ff9800;
+        }
+
+        .service-card:nth-child(4) .service-content h3::after {
+            background: #9b59b6;
+        }
+
+        .service-card:nth-child(5) .service-content h3::after {
+            background: #e74c3c;
+        }
+
+        .service-card:nth-child(6) .service-content h3::after {
+            background: #3498db;
+        }
+
+        .service-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            display: inline-block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.3s ease;
+        }
+
+        .service-link:hover::before {
+            left: 100%;
+        }
+
+        .service-card:nth-child(1) .service-link {
+            background: linear-gradient(45deg, #4a90e2, #2196f3);
+        }
+
+        .service-card:nth-child(2) .service-link {
+            background: linear-gradient(45deg, #50c878, #2ecc71);
+        }
+
+        .service-card:nth-child(3) .service-link {
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+        }
+
+        .service-card:nth-child(4) .service-link {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+        }
+
+        .service-card:nth-child(5) .service-link {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+
+        .service-card:nth-child(6) .service-link {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+        }
+
+        .service-link:hover {
+            opacity: 0.9;
+        }
+
+        .features-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: #4a90e2;
+            margin-bottom: 20px;
+        }
+
+        .feature-item h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .feature-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dial-pad-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dial-pad-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .dial-pad-header {
+            margin-bottom: 20px;
+        }
+
+        .dial-pad-header h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .dial-pad-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+            border: 2px solid #4a90e2;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .dial-pad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dial-button {
+            padding: 15px;
+            font-size: 1.5rem;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dial-button:hover {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .dial-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .dial-action-button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .dial-call {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .dial-clear {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .dial-close {
+            background: #666;
+            color: white;
+        }
+
+        .dial-action-button:hover {
+            opacity: 0.9;
+        }
+
+        .show-modal {
+            display: flex;
+        }
+
+        .contact-btn {
+            background: #4a90e2;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #357abd;
+        }
+
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Why Choose Us Styles */
+        .why-choose-us {
+            padding: 80px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+        .why-choose-us h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .why-choose-us p {
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .why-choose-us .row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .why-choose-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-choose-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            z-index: 1;
+        }
+
+        .why-choose-card:nth-child(1) {
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+            border-top: 4px solid #4a90e2;
+        }
+
+        .why-choose-card:nth-child(2) {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+            border-top: 4px solid #50c878;
+        }
+
+        .why-choose-card:nth-child(3) {
+            background: linear-gradient(135deg, #ffffff 0%, #fff3e0 100%);
+            border-top: 4px solid #ff9800;
+        }
+
+        .why-choose-card:nth-child(4) {
+            background: linear-gradient(135deg, #ffffff 0%, #f3e5f5 100%);
+            border-top: 4px solid #9b59b6;
+        }
+
+        .why-choose-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .why-choose-card i {
+            font-size: 40px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-choose-card:nth-child(1) i {
+            color: #4a90e2;
+        }
+
+        .why-choose-card:nth-child(2) i {
+            color: #50c878;
+        }
+
+        .why-choose-card:nth-child(3) i {
+            color: #ff9800;
+        }
+
+        .why-choose-card:nth-child(4) i {
+            color: #9b59b6;
+        }
+
+        .why-choose-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .why-choose-card p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 1200px) {
+            .why-choose-us .row {
+                flex-wrap: wrap;
+            }
+            .why-choose-card {
+                flex: 1 1 calc(50% - 20px);
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .why-choose-card {
+                flex: 1 1 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+    </style>
+</head>
+<body>
+    <header class="services-header">
+        <nav>
+            <a href="index.html" aria-label="LiGMA home"><img src="images/logo.jpg" alt="LiGMA Solution logo"></a>
+            <div class="nav-links" id="navLinks">
+                <button class="menu-toggle" type="button" aria-label="Close menu" onclick="hidemenu()">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="services.html" aria-current="page">SERVICES</a></li>
+                    <li><a href="project.html">PROJECT</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </ul>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Open menu" onclick="showmenu()">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+        <div class="text-box">
+            <h1>Our Services</h1>
+            <p class="hero-lead">Discover our comprehensive range of services</p>
+        </div>
+    </header>
+
+    <section class="services-section">
+        <div class="services-container">
+            <div class="section-title">
+                <h2>What We Offer</h2>
+                <p>We provide a wide range of services to meet your construction and development needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class='bx bx-building-house'></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Construction</h3>
+                        <p>Expert construction services for residential, commercial, and industrial projects. We ensure quality, safety, and timely completion of all projects.</p>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class='bx bx-road'></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Road Development</h3>
+                        <p>Comprehensive road construction and maintenance services, including highway development, urban roads, and rural connectivity projects.</p>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class='bx bx-map'></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Planning</h3>
+                        <p>Strategic planning and design services for optimal project execution, including feasibility studies and environmental impact assessments.</p>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class='bx bx-store'></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Trading</h3>
+                        <p>Comprehensive trading services for construction materials and equipment, ensuring quality and competitive pricing for all your needs.</p>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class='bx bx-car'></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Vehicle Renting</h3>
+                        <p>Flexible vehicle rental services for construction and transportation needs, with a wide range of vehicles and competitive rates.</p>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class='bx bx-world'></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>Travelling</h3>
+                        <p>Professional travel and logistics services for project teams, ensuring comfortable and efficient transportation for all your business needs.</p>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!------------------- Why Choose Us ------------------>
+    <section class="why-choose-us">
+        <h1>Why Choose Us</h1>
+        <p>We stand out from the competition with our commitment to excellence and customer satisfaction</p>
+
+        <div class="row">
+            <div class="why-choose-card">
+                <i class='bx bx-medal'></i>
+                <h3>Expert Team</h3>
+                <p>Our team consists of highly skilled professionals with years of experience in the industry, ensuring top-quality service delivery.</p>
+            </div>
+            <div class="why-choose-card">
+                <i class='bx bx-time-five'></i>
+                <h3>Timely Delivery</h3>
+                <p>We understand the importance of deadlines and ensure all projects are completed on time without compromising quality.</p>
+            </div>
+            <div class="why-choose-card">
+                <i class='bx bx-dollar-circle'></i>
+                <h3>Competitive Pricing</h3>
+                <p>We offer the best value for money with transparent pricing and no hidden costs, making us the preferred choice for clients.</p>
+            </div>
+            <div class="why-choose-card">
+                <i class='bx bx-check-shield'></i>
+                <h3>Quality Assurance</h3>
+                <p>Every project undergoes strict quality checks to ensure it meets international standards and client expectations.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 LiGma PVT (LTD) | All Rights Reserved</p>
+        <div class="sci">
+            <a href="https://facebook.com" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+            <a href="https://linkedin.com" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="https://wa.me/1234567890" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+            <a href="https://youtube.com" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+        </div>
+    </footer>
+
+    <div class="dial-pad-modal" id="dialPadModal">
+        <div class="dial-pad-container">
+            <div class="dial-pad-header">
+                <h3>Dial a Number</h3>
+            </div>
+            <input type="text" class="dial-pad-input" id="dialInput" readonly>
+            <div class="dial-pad-grid">
+                <button class="dial-button" onclick="appendNumber('1')">1</button>
+                <button class="dial-button" onclick="appendNumber('2')">2</button>
+                <button class="dial-button" onclick="appendNumber('3')">3</button>
+                <button class="dial-button" onclick="appendNumber('4')">4</button>
+                <button class="dial-button" onclick="appendNumber('5')">5</button>
+                <button class="dial-button" onclick="appendNumber('6')">6</button>
+                <button class="dial-button" onclick="appendNumber('7')">7</button>
+                <button class="dial-button" onclick="appendNumber('8')">8</button>
+                <button class="dial-button" onclick="appendNumber('9')">9</button>
+                <button class="dial-button" onclick="appendNumber('*')">*</button>
+                <button class="dial-button" onclick="appendNumber('0')">0</button>
+                <button class="dial-button" onclick="appendNumber('#')">#</button>
+            </div>
+            <div class="dial-actions">
+                <button class="dial-action-button dial-call" onclick="makeCall()">Call</button>
+                <button class="dial-action-button dial-clear" onclick="clearNumber()">Clear</button>
+                <button class="dial-action-button dial-close" onclick="closeDialPad()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const navLinks = document.getElementById("navLinks");
+        function showmenu() {
+            navLinks.style.right = "0";
+        }
+        function hidemenu() {
+            navLinks.style.right = "-260px";
+        }
+
+        function showDialPad() {
+            document.getElementById('dialPadModal').classList.add('show-modal');
+        }
+
+        function closeDialPad() {
+            document.getElementById('dialPadModal').classList.remove('show-modal');
+            clearNumber();
+        }
+
+        function appendNumber(number) {
+            const input = document.getElementById('dialInput');
+            input.value += number;
+        }
+
+        function clearNumber() {
+            document.getElementById('dialInput').value = '';
+        }
+
+        function makeCall() {
+            const number = document.getElementById('dialInput').value;
+            if (number) {
+                window.location.href = `tel:${number}`;
+            }
+        }
+
+        document.getElementById('dialPadModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDialPad();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LiGMA Solution PVT (LTD)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .about-header {
+            min-height: 50vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url(images/123.jpg);
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .about-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #4a90e2;
+        }
+
+        .about-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .stats-section {
+            background: #fff;
+            padding: 80px 0;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-box {
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #4a90e2;
+        }
+
+        .stat-box:nth-child(1) {
+            background: #e3f2fd;
+            border-top: 4px solid #4a90e2;
+        }
+
+        .stat-box:nth-child(2) {
+            background: #e8f5e9;
+            border-top: 4px solid #50c878;
+        }
+
+        .stat-box:nth-child(3) {
+            background: #fff3e0;
+            border-top: 4px solid #ff9800;
+        }
+
+        .stat-box:nth-child(4) {
+            background: #f3e5f5;
+            border-top: 4px solid #9b59b6;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .stat-box i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .stat-box:nth-child(1) i {
+            color: #4a90e2;
+        }
+
+        .stat-box:nth-child(2) i {
+            color: #50c878;
+        }
+
+        .stat-box:nth-child(3) i {
+            color: #ff9800;
+        }
+
+        .stat-box:nth-child(4) i {
+            color: #9b59b6;
+        }
+
+        .stat-box h3 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .team-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-top: 4px solid #4a90e2;
+        }
+
+        .team-member:nth-child(1) {
+            background: #e3f2fd;
+            border-top: 4px solid #4a90e2;
+        }
+
+        .team-member:nth-child(2) {
+            background: #e8f5e9;
+            border-top: 4px solid #50c878;
+        }
+
+        .team-member:nth-child(3) {
+            background: #fff3e0;
+            border-top: 4px solid #ff9800;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .team-member:nth-child(1) .social-links a {
+            color: #4a90e2;
+        }
+
+        .team-member:nth-child(2) .social-links a {
+            color: #50c878;
+        }
+
+        .team-member:nth-child(3) .social-links a {
+            color: #ff9800;
+        }
+
+        .social-links a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="about-header">
+        <nav>
+            <a href="index.html" aria-label="LiGMA home">
+                <img src="images/logo.jpg" alt="LiGMA Solution logo">
+            </a>
+            <div class="nav-links" id="navLinks">
+                <button class="menu-toggle" type="button" aria-label="Close menu" onclick="hidemenu()">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html" aria-current="page">ABOUT</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="project.html">PROJECT</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </ul>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Open menu" onclick="showmenu()">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+        <div class="text-box">
+            <h1>About Us</h1>
+            <p class="hero-lead">Learn more about our company and our journey</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>LiGMA Solution PVT (LTD) was founded with a vision to revolutionize the construction and development industry in Sri Lanka. With over a decade of experience, we have grown to become one of the leading companies in the sector.</p>
+                        <p>Our commitment to quality, innovation, and customer satisfaction has helped us build a strong reputation in the industry. We take pride in our ability to deliver exceptional results while maintaining the highest standards of safety and environmental responsibility.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/img1.jpg" alt="Team working on architectural plans">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="about-container">
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <i class='bx bx-building-house'></i>
+                        <h3>100+</h3>
+                        <p>Projects Completed</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class='bx bx-group'></i>
+                        <h3>50+</h3>
+                        <p>Expert Team Members</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class='bx bx-map'></i>
+                        <h3>3</h3>
+                        <p>Branch Locations</p>
+                    </div>
+                    <div class="stat-box">
+                        <i class='bx bx-award'></i>
+                        <h3>15+</h3>
+                        <p>Industry Awards</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="about-container">
+                <h2 style="text-align: center; margin-bottom: 40px; color: #333;">Our Leadership Team</h2>
+                <div class="team-container">
+                    <article class="team-member">
+                        <img src="images/ceo.jpg" alt="Kasun Deeptha">
+                        <div class="team-info">
+                            <h3>Kasun Deeptha</h3>
+                            <p>CEO & Founder</p>
+                            <div class="social-links">
+                                <a href="#"><i class='bx bxl-linkedin'></i></a>
+                                <a href="#"><i class='bx bxl-twitter'></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="team-member">
+                        <img src="images/web.jpg" alt="Lahiru Wathsala">
+                        <div class="team-info">
+                            <h3>Lahiru Wathsala</h3>
+                            <p>Project Manager</p>
+                            <div class="social-links">
+                                <a href="#"><i class='bx bxl-linkedin'></i></a>
+                                <a href="#"><i class='bx bxl-twitter'></i></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="team-member">
+                        <img src="images/hasi.jpg" alt="Hasika Deshan">
+                        <div class="team-info">
+                            <h3>Hasika Deshan</h3>
+                            <p>Chief Engineer</p>
+                            <div class="social-links">
+                                <a href="#"><i class='bx bxl-linkedin'></i></a>
+                                <a href="#"><i class='bx bxl-twitter'></i></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LiGma PVT (LTD) | All Rights Reserved</p>
+        <div class="sci">
+            <a href="https://facebook.com" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+            <a href="https://linkedin.com" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="https://wa.me/1234567890" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+            <a href="https://youtube.com" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const navLinks = document.getElementById("navLinks");
+        function showmenu() {
+            navLinks.style.right = "0";
+        }
+        function hidemenu() {
+            navLinks.style.right = "-260px";
+        }
+    </script>
+</body>
+</html>

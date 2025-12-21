@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - LiGMA Solution PVT (LTD)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        .projects {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .projects h1 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .projects h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #f44336;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .project-card:nth-child(1) {
+            background: #f8f9fa;
+            border-top: 4px solid #4a90e2;
+        }
+
+        .project-card:nth-child(2) {
+            background: #f8f9fa;
+            border-top: 4px solid #50c878;
+        }
+
+        .project-card:nth-child(3) {
+            background: #f8f9fa;
+            border-top: 4px solid #ff6b6b;
+        }
+
+        .project-card:nth-child(4) {
+            background: #f8f9fa;
+            border-top: 4px solid #9b59b6;
+        }
+
+        .project-card:nth-child(5) {
+            background: #f8f9fa;
+            border-top: 4px solid #3498db;
+        }
+
+        .project-card:nth-child(6) {
+            background: #f8f9fa;
+            border-top: 4px solid #e67e22;
+        }
+
+        .project-img {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.05);
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .project-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: #4a90e2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: background 0.3s ease;
+        }
+
+        .project-card:nth-child(1) .tag {
+            background: #4a90e2;
+        }
+
+        .project-card:nth-child(2) .tag {
+            background: #50c878;
+        }
+
+        .project-card:nth-child(3) .tag {
+            background: #ff6b6b;
+        }
+
+        .project-card:nth-child(4) .tag {
+            background: #9b59b6;
+        }
+
+        .project-card:nth-child(5) .tag {
+            background: #3498db;
+        }
+
+        .project-card:nth-child(6) .tag {
+            background: #e67e22;
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #4a90e2;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .project-card:nth-child(1) .project-link {
+            background: #4a90e2;
+        }
+
+        .project-card:nth-child(2) .project-link {
+            background: #50c878;
+        }
+
+        .project-card:nth-child(3) .project-link {
+            background: #ff6b6b;
+        }
+
+        .project-card:nth-child(4) .project-link {
+            background: #9b59b6;
+        }
+
+        .project-card:nth-child(5) .project-link {
+            background: #3498db;
+        }
+
+        .project-card:nth-child(6) .project-link {
+            background: #e67e22;
+        }
+
+        .project-link:hover {
+            opacity: 0.9;
+        }
+
+        .project-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+        }
+
+        .stat i {
+            color: #4a90e2;
+        }
+
+        .project-card:nth-child(1) .stat i {
+            color: #4a90e2;
+        }
+
+        .project-card:nth-child(2) .stat i {
+            color: #50c878;
+        }
+
+        .project-card:nth-child(3) .stat i {
+            color: #ff6b6b;
+        }
+
+        .project-card:nth-child(4) .stat i {
+            color: #9b59b6;
+        }
+
+        .project-card:nth-child(5) .stat i {
+            color: #3498db;
+        }
+
+        .project-card:nth-child(6) .stat i {
+            color: #e67e22;
+        }
+
+        .header {
+            min-height: 50vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)), url(images/123.jpg);
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* Project Details Modal Styles */
+        .project-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .project-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .project-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .project-modal-close:hover {
+            color: #333;
+        }
+
+        .project-modal-header {
+            margin-bottom: 20px;
+        }
+
+        .project-modal-header h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .project-modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-modal-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .project-modal-detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .project-modal-detail-item h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .project-modal-detail-item p {
+            color: #666;
+            margin: 0;
+        }
+
+        .project-modal-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .show-modal {
+            display: flex;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <a href="index.html" aria-label="LiGMA home"><img src="images/logo.jpg" alt="LiGMA Solution logo"></a>
+            <div class="nav-links" id="navLinks">
+                <button class="menu-toggle" type="button" aria-label="Close menu" onclick="hidemenu()">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="project.html" aria-current="page">PROJECT</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                </ul>
+            </div>
+            <button class="menu-toggle" type="button" aria-label="Open menu" onclick="showmenu()">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+        <div class="text-box">
+            <h1>Our Projects</h1>
+            <p class="hero-lead">Explore our successful projects and achievements</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="projects">
+            <h1>Featured Projects</h1>
+            <div class="project-container">
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="images/img1.jpg" alt="Aerial view of Colombo highway">
+                    </div>
+                    <div class="project-info">
+                        <h3>Colombo Highway Project</h3>
+                        <div class="project-tags">
+                            <span class="tag">Road Development</span>
+                            <span class="tag">Infrastructure</span>
+                        </div>
+                        <p>State-of-the-art highway construction connecting major cities with advanced safety features and modern amenities.</p>
+                        <a href="#" class="project-link" onclick="showProjectDetails(1)">View Details</a>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class='bx bx-calendar'></i>
+                                <span>2023</span>
+                            </div>
+                            <div class="stat">
+                                <i class='bx bx-map'></i>
+                                <span>Colombo</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="images/coplex.jpg" alt="Render of Monaragala housing complex">
+                    </div>
+                    <div class="project-info">
+                        <h3>Monaragala Housing Complex</h3>
+                        <div class="project-tags">
+                            <span class="tag">Construction</span>
+                            <span class="tag">Residential</span>
+                        </div>
+                        <p>Modern residential complex with sustainable design and community facilities in Monaragala district.</p>
+                        <a href="#" class="project-link" onclick="showProjectDetails(2)">View Details</a>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class='bx bx-calendar'></i>
+                                <span>2022</span>
+                            </div>
+                            <div class="stat">
+                                <i class='bx bx-map'></i>
+                                <span>Monaragala</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="images/shopping.jpg" alt="Exterior of Nugegoda commercial center">
+                    </div>
+                    <div class="project-info">
+                        <h3>Nugegoda Commercial Center</h3>
+                        <div class="project-tags">
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Planning</span>
+                        </div>
+                        <p>Innovative commercial space with modern architecture and sustainable features in Nugegoda.</p>
+                        <a href="#" class="project-link" onclick="showProjectDetails(3)">View Details</a>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class='bx bx-calendar'></i>
+                                <span>2023</span>
+                            </div>
+                            <div class="stat">
+                                <i class='bx bx-map'></i>
+                                <span>Nugegoda</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="images/bridge.jpg" alt="Bridge construction site in Colombo">
+                    </div>
+                    <div class="project-info">
+                        <h3>Colombo Bridge Construction</h3>
+                        <div class="project-tags">
+                            <span class="tag">Infrastructure</span>
+                            <span class="tag">Engineering</span>
+                        </div>
+                        <p>Modern bridge construction project connecting key areas of Colombo with innovative design and safety features.</p>
+                        <a href="#" class="project-link" onclick="showProjectDetails(4)">View Details</a>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class='bx bx-calendar'></i>
+                                <span>2023</span>
+                            </div>
+                            <div class="stat">
+                                <i class='bx bx-map'></i>
+                                <span>Colombo</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="images/xd.jpg" alt="Industrial park overview">
+                    </div>
+                    <div class="project-info">
+                        <h3>Industrial Park Development</h3>
+                        <div class="project-tags">
+                            <span class="tag">Industrial</span>
+                            <span class="tag">Development</span>
+                        </div>
+                        <p>State-of-the-art industrial park with modern facilities and sustainable infrastructure for manufacturing units.</p>
+                        <a href="#" class="project-link" onclick="showProjectDetails(5)">View Details</a>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class='bx bx-calendar'></i>
+                                <span>2022</span>
+                            </div>
+                            <div class="stat">
+                                <i class='bx bx-map'></i>
+                                <span>Monaragala</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="images/lux.jpg" alt="Luxury villa exterior at sunset">
+                    </div>
+                    <div class="project-info">
+                        <h3>Luxury Villa Complex</h3>
+                        <div class="project-tags">
+                            <span class="tag">Luxury</span>
+                            <span class="tag">Residential</span>
+                        </div>
+                        <p>Exclusive luxury villa complex with premium amenities and modern architectural design in Nugegoda.</p>
+                        <a href="#" class="project-link" onclick="showProjectDetails(6)">View Details</a>
+                        <div class="project-stats">
+                            <div class="stat">
+                                <i class='bx bx-calendar'></i>
+                                <span>2023</span>
+                            </div>
+                            <div class="stat">
+                                <i class='bx bx-map'></i>
+                                <span>Nugegoda</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div class="project-modal" id="projectModal">
+        <div class="project-modal-content">
+            <span class="project-modal-close" onclick="closeProjectModal()">&times;</span>
+            <div class="project-modal-header">
+                <h2 id="modalProjectTitle">Project Title</h2>
+            </div>
+            <img id="modalProjectImage" src="" alt="Project Image" class="project-modal-image">
+            <div class="project-modal-details">
+                <div class="project-modal-detail-item">
+                    <h4>Project Type</h4>
+                    <p id="modalProjectType">Type</p>
+                </div>
+                <div class="project-modal-detail-item">
+                    <h4>Location</h4>
+                    <p id="modalProjectLocation">Location</p>
+                </div>
+                <div class="project-modal-detail-item">
+                    <h4>Duration</h4>
+                    <p id="modalProjectDuration">Duration</p>
+                </div>
+                <div class="project-modal-detail-item">
+                    <h4>Budget</h4>
+                    <p id="modalProjectBudget">Budget</p>
+                </div>
+            </div>
+            <div class="project-modal-description" id="modalProjectDescription">
+                Project description goes here.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 LiGma PVT (LTD) | All Rights Reserved</p>
+        <div class="sci">
+            <a href="https://facebook.com" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+            <a href="https://linkedin.com" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="https://wa.me/1234567890" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+            <a href="https://youtube.com" aria-label="YouTube"><i class='bx bxl-youtube'></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const navLinks = document.getElementById("navLinks");
+        function showmenu() {
+            navLinks.style.right = "0";
+        }
+        function hidemenu() {
+            navLinks.style.right = "-260px";
+        }
+
+        // Project details data
+        const projectDetails = {
+            1: {
+                title: "Colombo Highway Project",
+                type: "Road Development",
+                location: "Colombo",
+                duration: "24 months",
+                budget: "$12.5M",
+                description: "State-of-the-art highway construction connecting major cities with advanced safety features and modern amenities. The project includes intelligent traffic management systems, modern rest areas, and improved safety features.",
+                image: "images/img1.jpg"
+            },
+            2: {
+                title: "Monaragala Housing Complex",
+                type: "Residential",
+                location: "Monaragala",
+                duration: "18 months",
+                budget: "$8.2M",
+                description: "Modern residential complex with sustainable design and community facilities in Monaragala district. The project features energy-efficient buildings, green spaces, and modern amenities for comfortable living.",
+                image: "images/coplex.jpg"
+            },
+            3: {
+                title: "Nugegoda Commercial Center",
+                type: "Commercial",
+                location: "Nugegoda",
+                duration: "30 months",
+                budget: "$15.7M",
+                description: "Innovative commercial space with modern architecture and sustainable features in Nugegoda. The center includes retail spaces, offices, and entertainment facilities with state-of-the-art infrastructure.",
+                image: "images/shopping.jpg"
+            },
+            4: {
+                title: "Colombo Bridge Construction",
+                type: "Infrastructure",
+                location: "Colombo",
+                duration: "12 months",
+                budget: "$9.8M",
+                description: "Modern bridge construction project connecting key areas of Colombo with innovative design and safety features. The bridge includes pedestrian walkways and cycling paths for enhanced connectivity.",
+                image: "images/bridge.jpg"
+            },
+            5: {
+                title: "Industrial Park Development",
+                type: "Industrial",
+                location: "Monaragala",
+                duration: "15 months",
+                budget: "$10.5M",
+                description: "State-of-the-art industrial park with modern facilities and sustainable infrastructure for manufacturing units. The park features advanced automation systems and eco-friendly design elements.",
+                image: "images/xd.jpg"
+            },
+            6: {
+                title: "Luxury Villa Complex",
+                type: "Residential",
+                location: "Nugegoda",
+                duration: "36 months",
+                budget: "$20M",
+                description: "Exclusive luxury villa complex with premium amenities and modern architectural design in Nugegoda. The development includes private gardens, swimming pools, and smart home technology.",
+                image: "images/lux.jpg"
+            }
+        };
+
+        function showProjectDetails(projectId) {
+            const project = projectDetails[projectId];
+            const modal = document.getElementById('projectModal');
+            
+            document.getElementById('modalProjectTitle').textContent = project.title;
+            document.getElementById('modalProjectImage').src = project.image;
+            document.getElementById('modalProjectType').textContent = project.type;
+            document.getElementById('modalProjectLocation').textContent = project.location;
+            document.getElementById('modalProjectDuration').textContent = project.duration;
+            document.getElementById('modalProjectBudget').textContent = project.budget;
+            document.getElementById('modalProjectDescription').textContent = project.description;
+            
+            modal.classList.add('show-modal');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('show-modal');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProjectModal();
+            }
+        });
+    </script>
+</body>
+
+</html>
